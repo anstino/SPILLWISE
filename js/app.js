@@ -135,7 +135,7 @@ function route(opts = {}) {
     if (!opts.keepScroll) window.scrollTo(0, 0);
   };
   const same = curRoute === HASH; curRoute = HASH;
-  if (document.startViewTransition && !REDUCED && !same && !opts.instant) document.startViewTransition(paint); else paint();
+  if (document.startViewTransition && !REDUCED && !same && !opts.instant) { const vt = document.startViewTransition(paint); [vt.ready, vt.finished, vt.updateCallbackDone].forEach(q => q && q.catch && q.catch(() => {})); } else paint();
   if (!same) setTimeout(() => $('#app').focus({ preventScroll:true }), 40);
 }
 const go = h => { if (HASH === h) { route(); return; } HASH = h; try { location.hash = h; } catch {} route(); };
