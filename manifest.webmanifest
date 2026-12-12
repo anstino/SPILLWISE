@@ -1,0 +1,15 @@
+{
+  "name": "spillwise. · for Be Bodywise customers",
+  "short_name": "spillwise",
+  "description": "Your week-by-week plan, a 15-second check-in in your language, and an honest next step.",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3EDE2",
+  "theme_color": "#F3EDE2",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
