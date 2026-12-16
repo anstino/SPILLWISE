@@ -59,25 +59,25 @@ function packArt(shape, o = {}) {
   const name = o.name || '', words = name.split(' '), half = Math.ceil(words.length / 2);
   const l1 = words.slice(0, half).join(' '), l2 = words.slice(half).join(' ');
   const S = {
-    roller: { body:'<rect x="46" y="96" width="108" height="210" rx="26"/>', top:96, h:210, cap:'<rect x="62" y="16" width="76" height="72" rx="14" fill="#343C39"/><rect x="72" y="84" width="56" height="14" rx="3" fill="#2A3A7E"/><rect x="74" y="26" width="10" height="52" rx="5" fill="#fff" opacity=".08"/>', label:[56, 140, 88, 128] },
-    jar:    { body:'<rect x="28" y="112" width="144" height="194" rx="34"/>', top:112, h:194, cap:'<rect x="40" y="66" width="120" height="50" rx="12" fill="#343C39"/><path d="M52 80h96M52 92h96M52 104h96" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>', label:[44, 150, 112, 120] },
-    bottle: { body:'<path d="M70 78h60c0 18 24 26 24 52v150a26 26 0 0 1-26 26H72a26 26 0 0 1-26-26V130c0-26 24-34 24-52z"/>', top:78, h:228, cap:'<rect x="80" y="44" width="40" height="36" rx="7" fill="#343C39"/><rect x="94" y="14" width="12" height="32" rx="3" fill="#343C39"/><path d="M100 18h-30a6 6 0 0 0-6 6v4" fill="none" stroke="#343C39" stroke-width="8" stroke-linecap="round"/>', label:[60, 150, 80, 124] }
+    roller: { body:'<rect x="46" y="96" width="108" height="210" rx="26"/>', top:96, h:210, cap:'<rect x="62" y="16" width="76" height="72" rx="14" fill="#1B2A6B"/><rect x="72" y="84" width="56" height="14" rx="3" fill="#FF4FA3"/><rect x="74" y="26" width="10" height="52" rx="5" fill="#fff" opacity=".08"/>', label:[56, 140, 88, 128] },
+    jar:    { body:'<rect x="28" y="112" width="144" height="194" rx="34"/>', top:112, h:194, cap:'<rect x="40" y="66" width="120" height="50" rx="12" fill="#1B2A6B"/><path d="M52 80h96M52 92h96M52 104h96" stroke="#fff" stroke-opacity=".08" stroke-width="3"/>', label:[44, 150, 112, 120] },
+    bottle: { body:'<path d="M70 78h60c0 18 24 26 24 52v150a26 26 0 0 1-26 26H72a26 26 0 0 1-26-26V130c0-26 24-34 24-52z"/>', top:78, h:228, cap:'<rect x="80" y="44" width="40" height="36" rx="7" fill="#1B2A6B"/><rect x="94" y="14" width="12" height="32" rx="3" fill="#1B2A6B"/><path d="M100 18h-30a6 6 0 0 0-6 6v4" fill="none" stroke="#1B2A6B" stroke-width="8" stroke-linecap="round"/>', label:[60, 150, 80, 124] }
   }[shape] || {};
   const [lx, ly, lw, lh] = S.label, ty = S.top + (1 - level) * S.h;
   return `<svg class="pack-art" viewBox="0 0 200 320" role="img" aria-label="${esc(name || 'Pack')}${o.code ? ', batch ' + esc(code) : ''}">
     <defs><clipPath id="${id}">${S.body}</clipPath></defs>
     <g class="${o.float ? 'float' : ''}">
       ${S.cap}
-      <g class="glass" stroke="#343C39" stroke-width="2.2">${S.body}</g><path class="sheen" d="M46 120 Q70 100 92 118 L84 300 Q66 306 54 292 Z" opacity=".5"/>
+      <g class="glass" fill="#FFFDF8">${S.body}</g>
       <g clip-path="url(#${id})"><g class="liquid" data-top="${S.top}" data-h="${S.h}" style="transform:translateY(${ty}px)">
-        <g class="wave"><path d="M-20 4 Q0 -4 20 4 T60 4 T100 4 T140 4 T180 4 T220 4 T260 4 T300 4 V400 H-20Z" fill="#7D8F7A" opacity=".55"/></g>
-        <rect x="0" y="10" width="200" height="400" fill="#7D8F7A" opacity=".42"/></g></g>
-      <g fill="none" stroke="#343C39" stroke-width="2.2">${S.body}</g>
-      <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="8" fill="#FBF7EF" stroke="#DDD5C6"/>
-      <text x="${lx + lw / 2}" y="${ly + 30}" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13.5" fill="#343C39">${esc(l1)}</text>
-      <text x="${lx + lw / 2}" y="${ly + 47}" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13.5" fill="#343C39">${esc(l2)}</text>
-      <line x1="${lx + 14}" x2="${lx + lw - 14}" y1="${ly + 62}" y2="${ly + 62}" stroke="#DDD5C6"/>
-      <rect x="${lx + 6}" y="${ly + lh - 34}" width="${lw - 12}" height="24" rx="5" fill="#E9E1D2"/>
+        <g class="wave"><path d="M-20 4 Q0 -4 20 4 T60 4 T100 4 T140 4 T180 4 T220 4 T260 4 T300 4 V400 H-20Z" fill="#FF4FA3" opacity=".7"/></g>
+        <rect x="0" y="10" width="200" height="400" fill="#FF4FA3"/></g></g>
+      <g fill="none" stroke="#1B2A6B" stroke-width="3">${S.body}</g>
+      <rect x="${lx}" y="${ly}" width="${lw}" height="${lh}" rx="8" fill="#FFFDF8" stroke="#1B2A6B" stroke-width="2"/>
+      <text x="${lx + lw / 2}" y="${ly + 30}" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13.5" fill="#1B2A6B">${esc(l1)}</text>
+      <text x="${lx + lw / 2}" y="${ly + 47}" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="13.5" fill="#1B2A6B">${esc(l2)}</text>
+      <line x1="${lx + 14}" x2="${lx + lw - 14}" y1="${ly + 62}" y2="${ly + 62}" stroke="#1B2A6B" stroke-opacity=".3"/>
+      <rect x="${lx + 6}" y="${ly + lh - 34}" width="${lw - 12}" height="24" rx="5" fill="#F3EDE2" stroke="#1B2A6B" stroke-dasharray="3 3"/>
       <text class="code-t" x="${lx + lw / 2}" y="${ly + lh - 18}" text-anchor="middle" font-size="${lw < 90 ? 8.6 : 9.5}" data-code>${esc(code)}</text>
       ${o.hl ? `<rect class="hl" x="${lx + 2}" y="${ly + lh - 38}" width="${lw - 4}" height="32" rx="7"/>` : ''}
     </g></svg>`;
@@ -142,35 +142,11 @@ const go = h => { if (HASH === h) { route(); return; } HASH = h; try { location.
 
 /* ---------- 1. home ---------- */
 function vHome() {
-  const L = T(), last = null;
-  const resume = last ? (() => { const pk = ST.packs[last], w = weekOf(pk), n = PRODUCTS[pk.pk].weeks, f = clamp(w / n, 0, 1);
-    return `<a class="resume" href="#/p/${last}"><svg class="mini-ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#4C5550" stroke-width="4"/><circle cx="22" cy="22" r="18" fill="none" stroke="#B4BDAF" stroke-width="4" stroke-linecap="round" stroke-dasharray="${113 * f} 113" transform="rotate(-90 22 22)"/><text x="22" y="27" text-anchor="middle" fill="#F0EDE5" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14">${w}</text></svg>
-      <div><b>${esc(P(pk.pk).short)}</b><span>${esc(L.yourPacks)} · ${esc(L.weekOf(w, n))}</span></div>${I.arrow}</a>`; })() : '';
-  const samples = Object.entries(BATCHES).filter(([, b]) => b.sample).map(([c, b]) => `<button class="sample" type="button" data-sample="${c}">${packArt(PRODUCTS[b.pk].shape, { name:'', level:.6 })}<div><b>${esc(P(b.pk).short)}</b><span>${esc(L.sample)} · ${esc(L.bought(CHANNELS[b.channel]))}</span></div></button>`).join('');
-  const flow = `<section class="home"><span class="hero-chrome" aria-hidden="true"></span>${resume}
-    
-    <section class="hero" aria-label="spillwise">
-      <img class="hero-canvas hero-art" src="assets/hero-amber-sun.png" alt="" aria-hidden="true" decoding="async">
-      <div class="hero-text"><p class="hero-word" aria-hidden="true">spillwise<i>.</i></p>
-      <h1 class="display"><span>${esc(L.homeH[0])}</span><span>${esc(L.homeH[1])}</span><span><em>${esc(L.homeH[2])}</em></span></h1></div>
-      <p class="lede">${esc(L.homeL)}</p>
-      <form class="batch-form" id="bf" novalidate>
-        <label class="field" for="batch"><span>${esc(L.batchLbl)}</span></label>
-        <div class="batch-row"><input class="input code" id="batch" name="batch" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="${esc(L.batchPh)}" aria-describedby="bhelp berr">
-          <button class="btn accent" type="submit" aria-label="${esc(L.go)}">${I.arrow}</button></div>
-        <p class="err" id="berr" hidden></p>
-        <p class="help" id="bhelp">${esc(L.batchHelp)}</p>
-      </form>
-    </section>
-    ${railHTML()}<div class="steps3">${L.steps.map(([b, s], i) => `<div><i>${i + 1}</i><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-    </section>`;
-  const stage = '';
-  return { title:'', html:view(flow, stage), bind() {
+  const L = T();
+  return { title:'', html:homeHTML(), bind() {
     bindRail(document.querySelector('#app'));
-    
     const inp = $('#batch'), err = $('#berr');
-    const show = v => $$('[data-code]').forEach(t => { t.textContent = v || '··········'; });
-    show('');
+    const show = v => $$('[data-code]').forEach(t => { t.textContent = v || 'BW26K0412'; });
     inp.addEventListener('input', () => { const v = inp.value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (v !== inp.value) inp.value = v; show(v); err.hidden = true; inp.removeAttribute('aria-invalid'); });
     $('#bf').addEventListener('submit', e => {
       e.preventDefault(); const v = inp.value.trim().toUpperCase();
@@ -178,10 +154,8 @@ function vHome() {
       if (bad) { err.textContent = bad; err.hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); inp.focus(); return; }
       go('#/p/' + v);
     });
-    $$('[data-sample]').forEach(b => b.addEventListener('click', () => {
-      const c = b.dataset.sample; if (REDUCED) return go('#/p/' + c);
-      let i = 0; inp.value = ''; const tick = () => { inp.value = c.slice(0, ++i); show(inp.value); if (i < c.length) setTimeout(tick, 34); else setTimeout(() => go('#/p/' + c), 220); }; tick();
-    }));
+    $('#demoBtn').addEventListener('click', () => playDemo());
+    $('#haveBtn').addEventListener('click', e => { e.preventDefault(); $('#try').scrollIntoView({ behavior:REDUCED ? 'auto' : 'smooth', block:'start' }); setTimeout(() => inp.focus({ preventScroll:true }), 450); });
   }};
 }
 
@@ -202,7 +176,7 @@ function vPack(code) {
       <div id="pickW" hidden style="margin-top:12px"><label class="sr" for="pd">${esc(L.pick)}</label><input class="input" type="date" id="pd" max="${iso(today0())}" min="${b?.made || iso(addDays(today0(), -400))}"></div>
       <p class="err" id="oerr" hidden></p>
       <button class="btn full" style="margin-top:18px" ${pk ? '' : 'disabled'} id="ogo">${esc(L.showPlan)} ${I.arrow}</button></form>`;
-  const stage = pk ? `${BLOB('wob')}${packArt(PRODUCTS[pk].shape, { name:P(pk).short, code, level:1, float:true })}` : '';
+  const stage = pk ? `<div class="stage-plinth">${packArt(PRODUCTS[pk].shape, { name:P(pk).short, code, level:1, float:true })}</div>` : '';
   return { title:pk ? P(pk).short : code, html:view(flow, stage), bind() {
     let chosen = deliv ? iso(deliv) : null; const pw = $('#pickW'), pd = $('#pd'), er = $('#oerr');
     bindSeg($('#oseg'), x => { er.hidden = true; const k = x.dataset.o; pw.hidden = k !== 'pick';
@@ -221,11 +195,12 @@ function vPlan(code) {
   const st = stageAt(pack.pk, w), last = pack.checkins.at(-1), C = 2 * Math.PI * 56, k = packsLeft(pack);
   const due = (!last || last.week < w - 2) && w >= 3;
   const pos = x => `${((x - 1) / (maxW - 1)) * 100}%`, wc = Math.min(w, maxW), edge = wc <= 2 ? '--tx:-14px;--ax:14px' : wc >= maxW - 1 ? '--tx:calc(-100% + 14px);--ax:calc(100% - 14px)' : '';
-  const flow = `<section class="plan-hero"><div class="plan-art" aria-hidden="true">${railArt(RAIL[Math.max(0, RAIL.findIndex(x => x.c === code))], Math.max(0, RAIL.findIndex(x => x.c === code)))}</div>
+  const flow = `<section class="plan-hero">
       <div class="ring" role="img" aria-label="${esc(L.weekOf(w, n))}"><svg viewBox="0 0 132 132"><circle class="track" cx="66" cy="66" r="56" fill="none" stroke-width="9"/><circle class="fill" cx="66" cy="66" r="56" fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C * (1 - clamp(w / n, 0, 1))}"/></svg>
         <div class="in"><small>${esc(L.week)}</small><b class="num" id="wkn">${w}</b><span>${esc(L.of(n))}</span></div></div>
       <div><h1>${esc(p.short)}</h1><div class="meta"><span>${esc(L.openedOn(fmtDate(pack.opened), useDays(pack) + 1))}</span><button class="link" type="button" id="edit">${esc(L.edit)}</button></div></div>
     </section>
+    ${(() => { const H = XL(), dl = Math.max(0, daysSince(vToday(pack), runOut(pack))); return `<div class="countdown"><div class="big num">${dl}<small>${esc(H.left)}</small></div><p>${esc(H.leftP(w, n))}<span>${esc(H.leftS(fmtDate(runOut(pack), true), k, n))}</span></p></div>`; })()}
     <div class="card now-card"><p class="eyebrow">${esc(L.thisWeek)}</p><p class="stage-t">${esc(st[2])}</p><p class="ink2" style="margin-top:6px">${esc(st[3])}</p></div>
     <div class="card cta-card">${due ? `<p class="eyebrow" style="color:#B4BDAF"><span class="pulse-dot"></span>${esc(L.ciDue)}</p>` : ''}<h2 class="h2" style="margin-top:${due ? 8 : 0}px">${esc(L.ciH)}</h2><p class="muted" style="margin-top:6px">${esc(L.ciP)}</p>
       <a class="btn accent full" href="#/p/${code}/check">${esc(L.ciBtn)} ${I.arrow}</a>
@@ -245,7 +220,7 @@ function vPlan(code) {
          <p style="text-align:center;margin-top:6px"><a class="link" target="_blank" rel="noopener" href="${esc(calLink(p.short + ' · check-in', addDays(runOut(pack), -4), 'spillwise: 15-second check-in. ' + location.href.split('#')[0] + '#/p/' + code + '/check'))}">${esc(L.cal)}</a></p>`}</div>
     <div class="demo"><div class="row"><span><b class="small">${esc(L.demoH)}</b> <span class="small muted">· ${esc(L.demoP)}</span></span></div>
       <div class="chips" style="margin-top:10px">${[0, 5, 10].map(x => { const off = x ? (x - 1) * 7 + 2 - daysSince(pack.opened, today0()) + (pack.missed || 0) : 0; return `<button class="chip" type="button" data-off="${off}" aria-pressed="${(pack.offset || 0) === off}">${esc(x ? L.wk(x) : L.now)}</button>`; }).join('')}</div></div>`;
-  const stage = `${BLOB('wob')}${packArt(pr.shape, { name:p.short, code, level:1 - packFrac(pack), float:true })}<p class="cap" id="stcap">${esc(L.weekOf(w, n))}</p>`;
+  const stage = `<div class="stage-plinth">${packArt(pr.shape, { name:p.short, code, level:1 - packFrac(pack), float:true })}</div><p class="cap" id="stcap">${esc(L.weekOf(w, n))}</p>`;
   return { title:p.short, html:view(flow, stage), bind() {
     requestAnimationFrame(() => requestAnimationFrame(() => { const f = $('.ring .fill'); f.style.strokeDashoffset = f.dataset.to; }));
     countUp($('#wkn'), w);
@@ -318,10 +293,14 @@ function vCheck(code) {
         <div id="nt"></div>
         <div class="ci-foot"><button class="btn ghost" type="button" id="b2">${I.back.replace('<svg', '<svg width="20" height="20"')}<span class="sr">${esc(L.back)}</span></button><button class="btn accent" type="button" id="n2">${esc(L.seeNext)} ${I.arrow}</button></div></section>
     </div>`;
-  const stage = `${BLOB('wob')}${packArt(pr.shape, { name:p.short, code, level:d.level / 100 })}<p class="cap">${esc(L.nextEy(w))}</p>`;
+  const tkData = () => { const a = d.ai; const conf = r => { const f = a?.reasons?.find(([k]) => k === r); return f ? f[1] : 1; };
+    const rs = d.sel.map(r => [r, conf(r)]); const mood = a?.mood || (d.sel[0] ? MOOD_OF[d.sel[0]] : null);
+    return { week:w, text:d.text, lang:a?.lang, reasons:rs, mood, risk:d.sel[0] ? RISK.score(riskFeats(pack.pk, w, d.sel[0], mood, d.miss ?? 0, pack.ch)) : null, level:d.touched ? d.level : null }; };
+  const stage = ticketWrap(code, tkData());
   return { title:L.q1, html:view(flow, stage), bind() {
     let rec = null; const ta = $('#wt'), aiBox = $('#ai'), aiIn = $('#aiIn');
-    const paintChips = () => $$('#chips .chip').forEach(c => { c.setAttribute('aria-pressed', d.sel.includes(c.dataset.r)); c.classList.toggle('heard', d.heard.includes(c.dataset.r)); });
+    const paintChips = () => { $$('#chips .chip').forEach(c => { c.setAttribute('aria-pressed', d.sel.includes(c.dataset.r)); c.classList.toggle('heard', d.heard.includes(c.dataset.r)); }); paintTicket($('.stage'), code, tkData()); };
+    for (const k in prevTk) prevTk[k] = undefined;
     $$('#chips .chip').forEach(c => c.addEventListener('click', () => { const r = c.dataset.r;
       if (d.sel.includes(r)) d.sel = d.sel.filter(x => x !== r); else { if (d.sel.length >= 3) d.sel.shift(); d.sel.push(r); if (r === 'happy') d.sel = ['happy']; else d.sel = d.sel.filter(x => x !== 'happy'); }
       vibrate(); paintChips(); $('#e1').hidden = true; }));
@@ -374,8 +353,8 @@ function vCheck(code) {
       else if (expU - used > .3) nt.innerHTML = `<div class="notice swap">${esc(L.lessUsed)}<div class="row"><button class="btn sm" type="button" id="am">${esc(L.addMissed)}</button><button class="btn sm ghost" type="button" id="ok">${esc(L.fine)}</button></div></div>`;
       $('#cd')?.addEventListener('click', () => sheetDate(code)); $('#ok')?.addEventListener('click', () => { d.mmOk = true; check(); });
       $('#am')?.addEventListener('click', () => { pack.missed = (pack.missed || 0) + 4; save(); d.mmOk = true; toast(L.toastSaved); check(); }); };
-    let lt; lvr.addEventListener('input', () => { d.level = +lvr.value; $('#lv').textContent = d.level; lw.style.setProperty('--v', d.level + '%'); lvr.setAttribute('aria-valuetext', d.level + '%'); setLevel(art, d.level / 100); setLevel($('.stage'), d.level / 100); clearTimeout(lt); lt = setTimeout(check, 350); });
-    bindSeg($('#mseg'), x => { d.miss = +x.dataset.v; });
+    let lt; lvr.addEventListener('input', () => { d.level = +lvr.value; d.touched = true; paintTicket($('.stage'), code, tkData()); $('#lv').textContent = d.level; lw.style.setProperty('--v', d.level + '%'); lvr.setAttribute('aria-valuetext', d.level + '%'); setLevel(art, d.level / 100); setLevel($('.stage'), d.level / 100); clearTimeout(lt); lt = setTimeout(check, 350); });
+    bindSeg($('#mseg'), x => { d.miss = +x.dataset.v; paintTicket($('.stage'), code, tkData()); });
     $('#n2').addEventListener('click', () => submitCheck(code));
   }};
 }
@@ -433,15 +412,17 @@ function vNext(code) {
         ${top.length ? `<p class="small" style="margin-top:8px">${esc(L.whyTop)}:</p><ul class="small">${top.map(([f]) => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div>
       <div><span class="tiny muted">${esc(L.whyStep)}</span><br><b>${esc(v.a[0][1])}</b></div>
       <p class="tiny muted">${esc(L.whyNote(acc))}</p></div></details>`;
+  const tkD = { week:w, text:ci.text, lang:ci.ai?.lang, reasons:(ci.ai?.reasons?.length ? ci.reasons.map(r => [r, (ci.ai.reasons.find(([k]) => k === r) || [0, 1])[1]]) : ci.reasons.map(r => [r, 1])), mood:ci.mood, risk:ci.risk, level:ci.level };
   const flow = `<p class="eyebrow">${esc(L.nextEy(w))} · ${esc(p.short)}</p>
     <section class="verdict ${v.tone || ''}" style="margin-top:12px"><p class="empathy">${esc(L.empathy[ci.mood] || '')}</p><h1>${words}</h1><p>${esc(v.p)}</p>
       <div class="acts">${v.a.map(act).join('')}</div></section>
+    <div class="only-sm">${ticketWrap(code, tkD, { sent:true, radar:true })}</div>
     <div class="card"><p class="small muted" style="font-weight:600">${esc(L.heard)}</p><div class="heard-row">${ci.reasons.map(r => `<span class="tag ${REASONS[r].b === 'keep' ? 'good' : 'acc'}">${esc(RN(r))}</span>`).join('')}<button class="link" type="button" id="fix">${esc(L.notRight)}</button></div><div id="fixBox"></div>${why}</div>
     ${packCard}${others}
     <p class="back-row"><a class="btn ghost" href="#/p/${code}">${I.back.replace('<svg', '<svg width="20" height="20"')} ${esc(L.backPlan)}</a></p>`;
-  const stage = `${BLOB('wob')}${packArt(pr.shape, { name:p.short, code, level:(ci.level ?? 50) / 100, float:true })}<p class="cap">${esc(L.nextEy(w))}</p>`;
+  const stage = ticketWrap(code, tkD, { sent:true, radar:true });
   return { title:L.nextEy(w), html:view(flow, stage), bind() {
-    requestAnimationFrame(() => requestAnimationFrame(() => $$('[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; })));
+    requestAnimationFrame(() => requestAnimationFrame(() => $$('[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; }))); growBars();
     $('.why').addEventListener('toggle', () => $$('.why [data-w]').forEach(i => { i.style.width = '0'; requestAnimationFrame(() => { i.style.width = i.dataset.w + '%'; }); }));
     $$('[data-jump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const t = $('#' + a.dataset.jump); t?.scrollIntoView({ behavior:REDUCED ? 'auto' : 'smooth', block:'start' }); if (a.dataset.jump === 'add') setTimeout(() => $('#nt2')?.focus({ preventScroll:true }), 400); }));
     $$('[data-report]').forEach(b => b.addEventListener('click', () => { b.querySelector('.ic').innerHTML = I.check; b.querySelector('b').textContent = L.reported; b.disabled = true; toast(L.reported); }));
@@ -459,7 +440,7 @@ function vNext(code) {
 }
 
 function v404() { const L = T(); return { title:L.notFound, html:view(`<section class="home"><p class="eyebrow">404</p><h1 class="display" style="font-size:clamp(44px,7vw,72px);margin-top:12px">${esc(L.notFound)}</h1><p class="lede" style="margin-top:14px">${esc(L.notFoundP)}</p><p style="margin-top:24px"><a class="btn" href="#/">${esc(L.home)} ${I.arrow}</a></p></section>`,
-  `${BLOB('wob')}${packArt('roller', { name:'', code:'404', level:0 })}<p class="cap">${esc(L.notFoundP)}</p>`) }; }
+  `<div class="stage-plinth">${packArt('roller', { name:'', code:'404', level:0 })}</div>`) }; }
 
 /* ---------- boot ---------- */
 function applyLang() {
@@ -479,6 +460,6 @@ addEventListener('scroll', () => $('.bar').classList.toggle('scrolled', scrollY 
 const netToast = on => {
   toast(ST.lang === 'hi' ? (on ? 'आप फिर से ऑनलाइन हैं।' : 'आप ऑफ़लाइन हैं। आपका प्लान चलता रहेगा, बोलकर बताने के लिए इंटरनेट चाहिए।') : (on ? 'You’re back online.' : 'You’re offline. Your plan still works; speaking needs a connection.')); $('#toast').classList.toggle('warn', !on); };
 addEventListener('offline', () => netToast(false)); addEventListener('online', () => netToast(true));
-addEventListener('hashchange', () => { let h = ''; try { h = location.hash; } catch {} if (h !== HASH) { HASH = h; route(); } });
+addEventListener('hashchange', () => { let h = ''; try { h = location.hash; } catch {} if (h && !h.startsWith('#/')) return; if (h !== HASH) { HASH = h; route(); } });
 applyLang(); route({ instant:true });
 if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window) navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -19,43 +19,41 @@ const RAIL_TONE = { gum:['#F4C95A','#B9691F'], roll:['#F7E7C4','#C8903A'], lot:[
 
 /* What each bottle says on its label, so the pack reads at a glance. */
 const RAIL_TYPE = { BW26J1187:'Gummies', BW26K0412:'Hair serum', BW26L0208:'Foot roll-on', BW26L0315:'Body lotion', BW26K0930:'Body wash', BW26L0422:'Body wash', BW26L0519:'Underarm roll-on', BW26L0633:'SPF lotion', BW26L0740:'Frizz serum', BW26L0851:'Shampoo', BW26L0966:'Stretch roll-on', BW26M0104:'Sun care' };
-/* Original pack drawings: each product has its own warm pigment, cap, body and label, with a bled edge and a highlight. */
-const RAIL_PIGMENT = ['#E9B42F','#C97A2B','#8A4B12','#F2C14E','#A8552A','#6B3E1F','#D9962B','#F0C36A','#B5652A','#E3B66B','#9C5A2A','#7A6A2A'];
+/* Original pack drawings, riso style: navy line, one flat fill per pack, halftone shading. No logos, no photos. */
 const RAIL_SHAPE = { gum:'jar', roll:'roll', lot:'pump', wash:'tall', serum:'dropper', shampoo:'flip' };
+const RAIL_FILL = ['#FF4FA3', '#FFFDF8', '#1B2A6B'];
 let RAIL_UID = 0;
 
 function railArt(p, idx = 0) {
-  const id = 'rg' + (++RAIL_UID);
-  const base = RAIL_PIGMENT[idx % RAIL_PIGMENT.length];
+  const id = 'rg' + (++RAIL_UID), ink = '#1B2A6B';
+  const fill = RAIL_FILL[idx % 3], dark = fill === ink, cap = dark ? '#FF4FA3' : ink, dot = dark ? '#FF4FA3' : ink;
   const shape = RAIL_SHAPE[p.k] || 'roll';
-  const ink = '#2A1A0E';
-  const defs = `<defs>
-    <linearGradient id="${id}" x1="0" x2="1"><stop offset="0" stop-color="#FFF6DC" stop-opacity=".9"/><stop offset=".22" stop-color="${base}"/><stop offset=".78" stop-color="${base}"/><stop offset="1" stop-color="#2A1A0E" stop-opacity=".78"/></linearGradient>
-    <linearGradient id="${id}c" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3B2415"/><stop offset="1" stop-color="#1F130A"/></linearGradient>
-    <filter id="${id}f" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="${(idx % 9) + 2}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="4"/></filter>
-  </defs>`;
-  const body = {
-    jar:     `<rect x="34" y="62" width="112" height="132" rx="12" fill="url(#${id})"/><rect x="34" y="62" width="112" height="34" rx="10" fill="url(#${id}c)"/><path d="M48 104 h84" stroke="#FFF6DC" stroke-opacity=".5" stroke-width="2"/>`,
-    roll:    `<rect x="62" y="96" width="56" height="104" rx="26" fill="url(#${id})"/><rect x="62" y="96" width="56" height="34" rx="16" fill="url(#${id}c)"/><rect x="76" y="50" width="28" height="48" rx="8" fill="url(#${id}c)"/><ellipse cx="90" cy="60" rx="9" ry="3" fill="#FFF6DC" opacity=".5"/>`,
-    pump:    `<rect x="54" y="96" width="72" height="104" rx="18" fill="url(#${id})"/><rect x="54" y="96" width="72" height="26" rx="12" fill="url(#${id}c)"/><rect x="84" y="50" width="12" height="46" fill="url(#${id}c)"/><rect x="70" y="40" width="40" height="18" rx="6" fill="url(#${id}c)"/><rect x="62" y="104" width="6" height="80" rx="3" fill="#FFF6DC" opacity=".35"/>`,
-    tall:    `<rect x="52" y="54" width="76" height="166" rx="22" fill="url(#${id})"/><rect x="52" y="54" width="76" height="40" rx="18" fill="url(#${id}c)"/><rect x="66" y="110" width="8" height="90" rx="4" fill="#FFF6DC" opacity=".4"/>`,
-    dropper: `<rect x="64" y="92" width="52" height="114" rx="14" fill="url(#${id})"/><rect x="64" y="92" width="52" height="28" rx="10" fill="url(#${id}c)"/><rect x="78" y="46" width="24" height="50" rx="10" fill="url(#${id}c)"/><circle cx="90" cy="46" r="8" fill="url(#${id}c)"/>`,
-    flip:    `<rect x="56" y="70" width="68" height="142" rx="20" fill="url(#${id})"/><rect x="56" y="70" width="68" height="30" rx="14" fill="url(#${id}c)"/><rect x="80" y="44" width="20" height="30" rx="6" fill="url(#${id}c)"/><path d="M66 128 v70" stroke="#FFF6DC" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>`
+  const defs = `<defs><pattern id="${id}h" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="${dot}" opacity="${dark ? .55 : .35}"/></pattern></defs>`;
+  const B = {
+    jar:     [`<rect x="34" y="62" width="112" height="140" rx="14"/>`, `<rect x="34" y="62" width="112" height="34" rx="10"/>`, `<rect x="112" y="100" width="30" height="98" rx="8"/>`],
+    roll:    [`<rect x="60" y="92" width="60" height="112" rx="26"/>`, `<rect x="74" y="44" width="32" height="52" rx="10"/>`, `<rect x="98" y="104" width="18" height="96" rx="9"/>`],
+    pump:    [`<rect x="52" y="94" width="76" height="110" rx="18"/>`, `<path d="M84 94V54h12v40zM68 40h44v16H68z"/>`, `<rect x="104" y="102" width="20" height="96" rx="9"/>`],
+    tall:    [`<rect x="52" y="56" width="76" height="150" rx="22"/>`, `<rect x="66" y="36" width="48" height="24" rx="8"/>`, `<rect x="104" y="64" width="20" height="136" rx="10"/>`],
+    dropper: [`<rect x="62" y="96" width="56" height="110" rx="14"/>`, `<path d="M78 98V60a12 12 0 0 1 24 0v38z"/>`, `<rect x="98" y="104" width="16" height="96" rx="8"/>`],
+    flip:    [`<rect x="56" y="70" width="68" height="136" rx="20"/>`, `<rect x="72" y="44" width="36" height="30" rx="8"/>`, `<rect x="102" y="80" width="18" height="120" rx="9"/>`]
   }[shape];
-  const veins = `<g fill="none" stroke="#FFF6DC" stroke-opacity=".38" stroke-width="1"><path d="M90 110 C76 136 76 170 90 200"/><path d="M90 128 q-12 6 -18 18 M90 146 q-14 6 -20 18 M90 128 q12 6 18 18 M90 146 q14 6 20 18"/></g>`;
-  const mono = p.n.replace(/[^A-Za-z ]/g, ' ').split(' ').filter(w => w.length > 2 && !/^(ml|pcs|kit|of|and|for|with|roll|face|body|hair)$/i.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'BW';
   const t = RAIL_TYPE[p.c] || 'Skin care', two = t.length > 10 && t.includes(' ');
   const tl = two ? [t.split(' ')[0], t.split(' ').slice(1).join(' ')] : [t];
-  const label = `<rect x="46" y="${two ? 136 : 150}" width="88" height="${two ? 42 : 28}" rx="9" fill="#FBF3E0" opacity=".94"/>` + tl.map((s, k) => `<text x="90" y="${two ? 152 + k * 14 : 168}" text-anchor="middle" font-family="DM Mono,monospace" font-size="${two ? 10 : 10.5}" font-weight="600" fill="${ink}">${esc(s)}</text>`).join('');
-  const sun = `<circle cx="132" cy="66" r="7" fill="#FBE38A" opacity=".9"/>`;
-  return `<svg viewBox="0 0 180 230" aria-hidden="true" focusable="false" class="rail-art">${defs}<g filter="url(#${id}f)">${body}${veins}</g>${label}${sun}<ellipse cx="90" cy="214" rx="58" ry="7" fill="#2A1A0E" opacity=".24"/></svg>`;
+  const ly = two ? 128 : 140, lh = two ? 44 : 30;
+  const label = `<rect x="44" y="${ly}" width="92" height="${lh}" rx="6" fill="#FFFDF8" stroke="${ink}" stroke-width="2"/>` + tl.map((s, k) => `<text x="90" y="${two ? ly + 18 + k * 15 : ly + 20}" text-anchor="middle" font-family="DM Mono,monospace" font-size="11" font-weight="500" fill="${ink}">${esc(s)}</text>`).join('');
+  return `<svg viewBox="0 0 180 230" aria-hidden="true" focusable="false" class="rail-art">${defs}
+    <ellipse cx="96" cy="212" rx="56" ry="7" fill="${ink}" opacity=".9"/>
+    <g fill="${fill}" stroke="${ink}" stroke-width="3" stroke-linejoin="round">${B[0]}</g>
+    <g fill="url(#${id}h)">${B[2]}</g>
+    <g fill="${cap}" stroke="${ink}" stroke-width="3" stroke-linejoin="round">${B[1]}</g>
+    ${label}</svg>`;
 }
 
 function railHTML() {
   const cards = RAIL.map((p, i) => `<li class="rail-card" data-i="${i}" data-rcode="${p.c}" role="button" tabindex="-1" aria-label="${esc(p.n)}, try code ${p.c}">${railArt(p, i)}</li>`).join('');
   return `<section class="rail" aria-label="Be Bodywise range"><div class="rail-panel" aria-hidden="true"></div>
     <h2 class="h2 rail-h">${esc((S[ST.lang] || S.en).pickSample || S.en.pickSample)}</h2>
-    <p class="eyebrow">Also on the shelf</p>
+    <p class="eyebrow">Drag the shelf · tap the one in front</p>
     <ul class="rail-ring" tabindex="0" aria-label="Products. Scroll sideways, drag, or use the left and right arrow keys.">${cards}</ul>
     <p class="rail-name" aria-live="polite"></p></section>`;
 }
@@ -76,7 +74,7 @@ function bindRail(root) {
       c.style.transform = `translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       c.style.opacity = op.toFixed(3);
       c.style.zIndex = String(Math.round(100 - a * 10));
-      c.style.filter = `drop-shadow(0 ${Math.round(6 + k * 22)}px ${Math.round(6 + k * 16)}px rgba(52,60,57,${(0.12 + k * 0.24).toFixed(2)}))`;
+      
     });
     const centre = wrap(Math.round(pos));
     if (centre !== lastCentre && name) { lastCentre = centre; name.innerHTML = `${esc(RAIL[centre].n)} · ${RAIL[centre].s} · ₹${RAIL[centre].p}<br><b class="rail-code">${RAIL[centre].c}</b>`; }

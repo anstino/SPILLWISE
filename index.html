@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>spillwise. · for Be Bodywise customers</title>
 <meta name="description" content="spillwise, for Be Bodywise customers. Type the batch number on your Be Bodywise pack to get your week-by-week plan, a 15-second check-in in your language, and an honest next step. Wherever you bought it.">
-<meta name="claude:search" content="A mobile-first web app for Be Bodywise customers: type the batch number from your pack, see your week-by-week plan, check in by tapping, typing or speaking in six Indian languages, and get one honest next step. Neo-botanical quiet Y2K: porcelain paper, sage and pearl tones, chrome and glass accents.">
-<meta name="theme-color" content="#F0EDE5">
+<meta name="claude:search" content="A mobile-first web app for Be Bodywise customers: type the batch number from your pack, see your week-by-week plan, check in by tapping, typing or speaking in six Indian languages, and get one honest next step. Riso zine look: cream paper, navy ink, hot pink.">
+<meta name="theme-color" content="#F3EDE2">
 <meta property="og:title" content="spillwise. · Spill it. We’ll get wise.">
-<meta property="og:description" content="Your pack already knows your plan. Week-by-week guidance, a 15-second check-in in six languages, and the cheapest way to finish 12 weeks.">
+<meta property="og:description" content="Results show at week 12. The pack runs out at week 5. spillwise turns the batch number on the pack into a 15-second check-in, in your language, that reaches the people who make it.">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -20,15 +20,11 @@
 <noscript><style>.boot{display:none}</style></noscript>
 </head>
 <body>
-<div class="wash" aria-hidden="true"></div>
-<div class="topart" aria-hidden="true"></div>
-<div class="side side-l" aria-hidden="true"></div><div class="side side-r" aria-hidden="true"></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="chromeGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C6CDD0"/><stop offset=".55" stop-color="#8E989D"/><stop offset=".8" stop-color="#E6EAEC"/><stop offset="1" stop-color="#B4BDAF"/></linearGradient></defs></svg>
 <a class="skip" href="#app">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="#/" aria-label="spillwise, start">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M17 6.5c-3.6 4-7.2 8.3-7.2 12.2a7.2 7.2 0 0 0 7.2 7.1c.9 0 1.8-.2 2.6-.5l4.2 1.6-1.2-3.8a7 7 0 0 0 1.6-4.4c0-3.9-3.6-8.2-7.2-12.2z" fill="#F3EDE2"/><circle cx="17" cy="19" r="2.1" fill="#D9962B"/></svg>
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M17 6.5c-3.6 4-7.2 8.3-7.2 12.2a7.2 7.2 0 0 0 7.2 7.1c.9 0 1.8-.2 2.6-.5l4.2 1.6-1.2-3.8a7 7 0 0 0 1.6-4.4c0-3.9-3.6-8.2-7.2-12.2z" fill="#F3EDE2"/><circle cx="17" cy="19" r="2.1" fill="#FF4FA3"/></svg>
       <span><b>spillwise<i>.</i></b></span>
     </a>
     <div class="lang-wrap"><button class="lang-toggle" id="langToggle" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu">English</button><div class="lang-menu" id="langMenu" role="menu" hidden><button type="button" role="menuitem" data-lang="en">English</button><button type="button" role="menuitem" data-lang="hi">हिंदी</button><button type="button" role="menuitem" data-lang="ta">தமிழ்</button><button type="button" role="menuitem" data-lang="ml">മലയാളം</button><button type="button" role="menuitem" data-lang="kn">ಕನ್ನಡ</button><button type="button" role="menuitem" data-lang="te">తెలుగు</button></div></div>
@@ -37,6 +33,7 @@
 <main id="app" tabindex="-1"><p class="boot" role="status"><i aria-hidden="true"></i>Opening spillwise…</p><noscript><p style="padding:24px">spillwise needs JavaScript.</p></noscript></main>
 <footer class="foot"><p id="foot">A concept for the Mosaic Fellowship, not an official Bodywise site. Sample packs and notes are labelled. Not medical advice.</p></footer>
 <div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div class="player" id="player" hidden role="region" aria-label="Demo" aria-live="polite"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/data.js"></script>
 <script src="js/ml.js"></script>
@@ -44,7 +41,7 @@
 <script src="js/i18n.js"></script>
 <script src="js/rail.js"></script>
 <script src="js/catalogue.js"></script>
-<script src="js/ascii.js"></script>
+<script src="js/spill.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/app.js"></script>
 </body>

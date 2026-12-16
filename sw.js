@@ -1,6 +1,6 @@
 /* spillwise service worker: works offline after the first visit. */
-const V = 'batchkey-v2-118';
-const FILES = ['./', 'index.html', 'css/app.css', 'js/data.js', 'js/ml.js', 'js/lang.js', 'js/i18n.js', 'js/app.js', 'js/rail.js', 'js/catalogue.js', 'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'assets/hero-amber-sun.png', 'assets/wash-amber.png', 'assets/tex-water.png', 'js/ascii.js', 'js/motion.js', 'assets/wc-top.png', 'assets/wc-ground.jpg'];
+const V = 'spillwise-v3-1';
+const FILES = ['./', 'index.html', 'css/app.css', 'js/data.js', 'js/ml.js', 'js/lang.js', 'js/i18n.js', 'js/app.js', 'js/rail.js', 'js/catalogue.js', 'assets/icon.svg', 'assets/icon-192.png', 'manifest.webmanifest', 'js/spill.js', 'js/motion.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
